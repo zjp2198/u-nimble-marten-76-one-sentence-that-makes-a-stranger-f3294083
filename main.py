@@ -6,10 +6,14 @@ for a complete stranger. Stdlib only, deterministic, no network, no clock.
 
 import os
 
-ENTRY = (
-    "You look like the kind of person who holds the elevator for strangers, "
-    "so consider this your elevator: I hope today holds the door open for you too."
-)
+def build_entry() -> str:
+    """Compose the entry sentence from its two halves."""
+    opener = "You look like the kind of person who holds the elevator for strangers, "
+    closer = "so consider this your elevator: I hope today holds the door open for you too."
+    return opener + closer
+
+
+ENTRY = build_entry()
 
 MAX_CHARS = 280
 
@@ -35,7 +39,10 @@ def write_entry(entry: str, out_dir: str = "/output") -> str:
 
 def main() -> None:
     validate_entry(ENTRY)
-    write_entry(ENTRY)
+    target = write_entry(ENTRY)
+    with open(target, encoding="utf-8", newline="") as f:
+        if f.read() != ENTRY:
+            raise ValueError("entry.txt does not match the validated entry")
 
 
 if __name__ == "__main__":
